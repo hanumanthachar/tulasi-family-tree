@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Family Tree of Tulasi Narasimha Char</title>
+<style>
+:root{--navy:#1d3d73;--gold:#c9a227;--bg:#14233f}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:radial-gradient(ellipse at center,#22396a 0%,var(--bg) 75%);color:#f4ead2;font-family:Georgia,"Times New Roman",serif;overflow:hidden}
+header{height:52px;display:flex;align-items:center;justify-content:center;gap:12px;padding:0 14px;text-align:center}
+header h1{font-size:17px;margin:0;font-weight:700;color:#f4ead2;letter-spacing:.3px}
+header h1 span{color:var(--gold)}
+#stage{position:absolute;top:52px;bottom:64px;left:0;right:0;display:flex;align-items:center;justify-content:center;perspective:2600px}
+#book{position:relative;display:flex;filter:drop-shadow(0 18px 30px rgba(0,0,0,.55))}
+.half{position:relative;background:#fff;overflow:hidden}
+.half img{width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none}
+.half.empty{background:transparent}
+.half.l:after{content:"";position:absolute;inset:0;background:linear-gradient(to left,rgba(0,0,0,.18),rgba(0,0,0,0) 7%);pointer-events:none}
+.half.r:after{content:"";position:absolute;inset:0;background:linear-gradient(to right,rgba(0,0,0,.18),rgba(0,0,0,0) 7%);pointer-events:none}
+.single .half:after{display:none}
+.leaf{position:absolute;top:0;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.45,.05,.3,1);z-index:5}
+.leaf .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fff;overflow:hidden}
+.leaf .face img{width:100%;height:100%;display:block}
+.leaf .back{transform:rotateY(180deg)}
+.leaf .face:after{content:"";position:absolute;inset:0;pointer-events:none;transition:opacity .75s;opacity:0}
+.leaf .front:after{background:linear-gradient(to left,rgba(0,0,0,.35),rgba(0,0,0,0) 40%)}
+.leaf .back:after{background:linear-gradient(to right,rgba(0,0,0,.35),rgba(0,0,0,0) 40%)}
+.leaf.mid .face:after{opacity:1}
+nav{position:absolute;bottom:0;left:0;right:0;height:64px;display:flex;align-items:center;justify-content:center;gap:14px}
+button,a.btn{white-space:nowrap;font:600 14px Georgia,serif;color:var(--navy);background:#f4ead2;border:2px solid var(--gold);border-radius:24px;padding:8px 18px;cursor:pointer;text-decoration:none}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible,a.btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#count{min-width:120px;text-align:center;font-size:14px;color:#e9dcb8}
+select{font:14px Georgia,serif;border-radius:18px;padding:6px 10px;border:2px solid var(--gold);background:#f4ead2;color:var(--navy);max-width:200px}
+.hit{position:absolute;top:0;bottom:0;width:50%;z-index:8;cursor:pointer}
+.hit.p{left:0}.hit.n{right:0}
+@media (max-width:640px){header h1{font-size:13px}nav{gap:6px}button,a.btn{padding:6px 10px;font-size:12.5px}#count{min-width:0;font-size:12px}select{max-width:96px;font-size:12px;padding:5px 6px}}
+</style>
+</head>
+<body>
+<header><a href="index.html" style="position:absolute;left:12px;color:#f4d77a;font-size:13px;text-decoration:none">← Family tree</a><h1>Family Tree of <span>Tulasi Narasimha Char</span> &amp; <span>Tulasi Krishnavenamma</span> · Haritasa Gotra</h1></header>
+<div id="stage"><div id="book"></div></div>
+<nav>
+  <button id="prev" aria-label="Previous page">‹ Back</button>
+  <select id="jump" aria-label="Go to section">
+    <option value="0">Cover</option>
+    <option value="1">Contents</option>
+    <option value="2">Adoni – native place</option>
+    <option value="5">Imperial Gazetteer, 1885</option>
+    <option value="9">Narasimha Char, Ramachar &amp; children</option>
+    <option value="10">1. Kamalamma (Narasamma)</option>
+    <option value="13">2. Krishnavenamma</option>
+    <option value="15">3. Vasudeva Char</option>
+    <option value="18">4. Narasimha Char</option>
+  </select>
+  <span id="count"></span>
+  <button id="next" aria-label="Next page">Next ›</button>
+</nav>
+<script>
+const N=20, src=i=>`pg-${String(i+1).padStart(2,'0')}.jpg`;
+const book=document.getElementById('book'),stage=document.getElementById('stage');
+let single=false, cur=0, busy=false, W=0, H=0;
+// preload
+for(let i=0;i<N;i++){const im=new Image();im.src=src(i);}
+function spreadOf(p){return single?p:Math.floor((p+1)/2);}
+function pagesOf(s){return single?[s]:[2*s-1,2*s];}
+function maxS(){return single?N-1:Math.floor(N/2);}
+function half(p,cls){const d=document.createElement('div');d.className='half '+cls;d.style.width=W+'px';d.style.height=H+'px';
+  if(p>=0&&p<N){const im=document.createElement('img');im.src=src(p);im.alt='Page '+(p+1);d.appendChild(im);}else d.classList.add('empty');return d;}
+function size(){
+  single=innerWidth<820||innerWidth<innerHeight*0.95;
+  const aw=stage.clientWidth-24, ah=stage.clientHeight-16, r=1521/1075;
+  W=Math.floor(Math.min(single?aw:aw/2, ah/r)); H=Math.floor(W*r);
+  book.className=single?'single':'';
+}
+let S=0;
+function render(){
+  book.innerHTML='';
+  const ps=pagesOf(S);
+  if(single){book.appendChild(half(ps[0],'s'));}
+  else{book.appendChild(half(ps[0],'l'));book.appendChild(half(ps[1],'r'));}
+  const a=document.createElement('div');a.className='hit p';a.onclick=()=>go(-1);
+  const b=document.createElement('div');b.className='hit n';b.onclick=()=>go(1);
+  book.append(a,b);
+  const vis=ps.filter(p=>p>=0&&p<N).map(p=>p+1);
+  document.getElementById('count').textContent=vis.length>1?`Pages ${vis[0]}–${vis[1]} of ${N}`:`Page ${vis[0]} of ${N}`;
+  document.getElementById('prev').disabled=S<=0;document.getElementById('next').disabled=S>=maxS();
+  const jp=ps.filter(p=>p>=0)[0];let best=0;for(const o of document.getElementById('jump').options){if(+o.value<=Math.max(...vis)-1)best=o.index;}
+  document.getElementById('jump').selectedIndex=best;
+}
+function face(p,cls){const f=document.createElement('div');f.className='face '+cls;if(p>=0&&p<N){const im=document.createElement('img');im.src=src(p);f.appendChild(im);}else f.style.background='transparent';return f;}
+function go(d,target){
+  if(busy)return;const T=target!==undefined?target:S+d; if(T<0||T>maxS()||T===S)return;
+  d=T>S?1:-1; busy=true;
+  const old=pagesOf(S), nw=pagesOf(T);
+  if(single){
+    // flip current page away (next) or bring previous page in (back)
+    book.innerHTML='';
+    const under=half(d>0?nw[0]:old[0],'s');book.appendChild(under);
+    const leaf=document.createElement('div');leaf.className='leaf';leaf.style.cssText=`left:0;width:${W}px;height:${H}px;transform-origin:left center;transform:rotateY(${d>0?0:-180}deg)`;
+    leaf.append(face(d>0?old[0]:nw[0],'front'),face(-1,'back'));book.appendChild(leaf);
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{leaf.classList.add('mid');leaf.style.transform=`rotateY(${d>0?-180:0}deg)`;}));
+  }else{
+    book.innerHTML='';
+    // underlay: final spread on the side being revealed, old on the other
+    const L=half(d>0?old[0]:nw[0],'l'), R=half(d>0?nw[1]:old[1],'r');book.append(L,R);
+    const leaf=document.createElement('div');leaf.className='leaf';
+    leaf.style.cssText=`left:${W}px;width:${W}px;height:${H}px;transform-origin:left center;transform:rotateY(${d>0?0:-180}deg)`;
+    leaf.append(face(d>0?old[1]:nw[1],'front'),face(d>0?nw[0]:old[0],'back'));book.appendChild(leaf);
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{leaf.classList.add('mid');leaf.style.transform=`rotateY(${d>0?-180:0}deg)`;}));
+  }
+  setTimeout(()=>{S=T;busy=false;render();},780);
+}
+document.getElementById('prev').onclick=()=>go(-1);
+document.getElementById('next').onclick=()=>go(1);
+document.getElementById('jump').onchange=e=>{const p=+e.target.value;go(0,spreadOf(p));};
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1);});
+let tx=null;stage.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+stage.addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>40)go(dx<0?1:-1);tx=null;});
+addEventListener('resize',()=>{const p=pagesOf(S).filter(x=>x>=0&&x<N)[0]||0;size();S=spreadOf(p);render();});
+size();render();
+</script>
+</body>
+</html>
