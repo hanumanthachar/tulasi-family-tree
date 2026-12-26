@@ -179,11 +179,16 @@ if(f&&sc){const r=f.getBoundingClientRect(),s=sc.getBoundingClientRect();sc.scro
 }
 </script>
 <button id="bgm-btn" aria-label="Play background music" style="position:fixed;right:16px;bottom:16px;z-index:9999;display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:30px;border:2px solid #c9a227;background:#1d3d73;color:#f4d77a;font:600 14px Georgia,serif;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer">♪ <span id="bgm-lbl">Play music</span></button>
-<audio id="bgm" src="music.mp3" loop preload="none"></audio>
+<audio id="bgm" src="music.mp3" loop preload="auto" autoplay></audio>
 <script>(function(){var a=document.getElementById('bgm'),b=document.getElementById('bgm-btn'),l=document.getElementById('bgm-lbl');a.volume=0.5;
 function s(p){l.textContent=p?'Pause music':'Play music';b.setAttribute('aria-label',p?'Pause background music':'Play background music');}
 b.addEventListener('click',function(){if(a.paused){a.play().then(function(){s(true)}).catch(function(){s(false)});}else{a.pause();s(false);}});
-a.addEventListener('pause',function(){s(false)});a.addEventListener('play',function(){s(true)});})();</script>
+a.addEventListener('pause',function(){s(false)});a.addEventListener('play',function(){s(true)});
+var stopped=false;a.addEventListener('pause',function(){if(!a.ended)stopped=true;});
+var ev=['pointerdown','touchstart','keydown','scroll','wheel'];function kick(e){if(stopped||e&&e.target&&b.contains(e.target))return;if(a.paused)a.play().then(function(){s(true);off();}).catch(function(){});else off();}
+function off(){ev.forEach(function(n){document.removeEventListener(n,kick,true);window.removeEventListener(n,kick,true);});}
+a.play().then(function(){s(true);}).catch(function(){ev.forEach(function(n){document.addEventListener(n,kick,true);window.addEventListener(n,kick,{capture:true,passive:true});});});
+})();</script>
 
 </body>
 </html>
