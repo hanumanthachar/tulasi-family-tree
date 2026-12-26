@@ -121,5 +121,12 @@ stage.addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouc
 addEventListener('resize',()=>{const p=pagesOf(S).filter(x=>x>=0&&x<N)[0]||0;size();S=spreadOf(p);render();});
 size();render();
 </script>
+<button id="bgm-btn" aria-label="Play background music" style="position:fixed;right:12px;top:8px;z-index:9999;display:flex;align-items:center;gap:8px;padding:6px 12px;border-radius:30px;border:2px solid #c9a227;background:#1d3d73;color:#f4d77a;font:600 14px Georgia,serif;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer">♪ <span id="bgm-lbl">Play music</span></button>
+<audio id="bgm" src="music.mp3" loop preload="none"></audio>
+<script>(function(){var a=document.getElementById('bgm'),b=document.getElementById('bgm-btn'),l=document.getElementById('bgm-lbl');a.volume=0.5;
+function s(p){l.textContent=p?'Pause music':'Play music';b.setAttribute('aria-label',p?'Pause background music':'Play background music');}
+b.addEventListener('click',function(){if(a.paused){a.play().then(function(){s(true)}).catch(function(){s(false)});}else{a.pause();s(false);}});
+a.addEventListener('pause',function(){s(false)});a.addEventListener('play',function(){s(true)});})();</script>
+
 </body>
 </html>
