@@ -252,8 +252,23 @@ var EXTRA=[
  {b:'t-narasimhachar2',f:'g-couple-3-gundachar-sunanda.jpg',t:'Tulasi Gundachar and Tulasi Sunanda',s:'Son of Narasimhachar and his wife'},
  {b:'t-narasimhachar2',f:'g-couple-4-balachar-sunita.jpg',t:'Tulasi Balachar and Tulasi Sunita',s:'Son of Narasimhachar and his wife'},
  {b:'t-narasimhachar2',f:'g-couple-5-ramamani.jpg',t:'Ramamani and C K Venkateshamurthy',s:'Daughter of Narasimhachar and her husband'},
- {b:'t-narasimhachar2',f:'g-narasimhachar-family-group.jpg',t:'Children and grandchildren of Narasimhachar',s:'Standing: Latha, Ramamani, Savitri, Sudhakar, Mohan, Prabhakar · Sitting: Sunanda, Gundachar, Balachar, Sunita, Radha Bai, Krishna Rao · On floor: Suresh, Kamala, Mamtha, Ramesh (all left to right)'}];
-var FOLD=[['t-kamalamma0','1','Kamalamma (Narasamma) family','with Bengeri Subba Rao'],['t-krishttamma2','2','Krishnavenamma family','with Gururajachar'],['t-vasudevachar','3','Vasudevachar family','with Seetamma'],['t-narasimhachar2','4','Narasimhachar family','with Lakshmidevamma'],['unk','','Photos to be named','please tell us who is in them']];
+ {b:'t-narasimhachar2',f:'g-narasimhachar-family-group.jpg',t:'Children and grandchildren of Narasimhachar',s:'Standing: Latha, Ramamani, Savitri, Sudhakar, Mohan, Prabhakar · Sitting: Sunanda, Gundachar, Balachar, Sunita, Radha Bai, Krishna Rao · On floor: Suresh, Kamala, Mamtha, Ramesh (all left to right)'},
+ {b:'anc',f:'g-anc-ramachar-time-group.jpg',t:'Old family photograph from Tulasi Ramachar\'s time',s:'The whole family gathered together'},
+ {b:'t-vasudevachar',f:'g-v-raghavendrachar-sujatha-standing.jpg',t:'Tulasi Raghavendrachar and Tulasi Sujatha Bai',s:'Studio photograph'},
+ {b:'t-vasudevachar',f:'g-v-gayatri-kamala-shanta-nagamani.jpg',t:'Gayatri, Kamala, Shanta and Nagamani',s:'Daughters of Hubballi Parimala Bai and Venkobachar'},
+ {b:'t-vasudevachar',f:'g-v-narayanachar-janakibai-wedding2.jpg',t:'Tulasi Narayanachar and Tulasi Janaki Bai',s:'Wedding photograph (restored)'},
+ {b:'t-vasudevachar',f:'g-v-manjula-janaki-sujatha.jpg',t:'Tulasi Manjula Bai, Tulasi Janaki Bai and Tulasi Sujatha Bai',s:''},
+ {b:'t-vasudevachar',f:'g-v-jaivittal-wedding-1.jpg',t:'Tulasi Jaivittal wedding ceremony',s:''},
+ {b:'t-vasudevachar',f:'g-v-jaivittal-wedding-2.jpg',t:'Tulasi Jaivittal wedding ceremony',s:''},
+ {b:'t-vasudevachar',f:'g-v-jaivittal-manjulabai.jpg',t:'Tulasi Jaivittal and Tulasi Manjula Bai',s:''},
+ {b:'t-vasudevachar',f:'g-v-hampi-stone-chariot.jpg',t:'Visit to the Hampi Stone Chariot',s:'Relatives during the Tulasi Narayanachar wedding celebration'},
+ {b:'t-vasudevachar',f:'g-v-parimala-daughters-husbands.jpg',t:'Gayatri, Kamala and Nagamani with Badri Bhakri, Gururaj and Nagaraj Bhat',s:''},
+ {b:'t-vasudevachar',f:'g-v-four-brothers.jpg',t:'Tulasi Prahladachar, Jaivittal, Narayanachar and Raghavendrachar',s:'The four brothers'},
+ {b:'t-vasudevachar',f:'g-v-parimala-family-collage.jpg',t:'Hubballi Parimala Bai and Venkobachar family photographs',s:''},
+ {b:'t-vasudevachar',f:'g-v-manjula-vijaya-suhas.jpg',t:'Vijaya, her daughter Manjula Bai and her grandson Suhas',s:''},
+ {b:'t-vasudevachar',f:'g-v-suhas-costume.jpg',t:'Suhas, grandson of Jaivittal',s:'In a girl\'s costume'},
+ {b:'t-vasudevachar',f:'g-v-aralikatti-narayanachar-family.jpg',t:'Aralikatti Narayanachar and Lakshmidevamma with their children',s:'Manjakka, Jayasree, Hanumantha, and Narasimha in his mother\'s arms'}];
+var FOLD=[['anc','','Ramachar\'s time','old photographs of the whole family'],['t-kamalamma0','1','Kamalamma (Narasamma) family','with Bengeri Subba Rao'],['t-krishttamma2','2','Krishnavenamma family','with Gururajachar'],['t-vasudevachar','3','Vasudevachar family','with Seetamma'],['t-narasimhachar2','4','Narasimhachar family','with Lakshmidevamma'],['unk','','Photos to be named','please tell us who is in them']];
 function people(h){var out=[],seen={};(function v(id){if(!id||seen[id]||!B[id])return;seen[id]=1;var p=B[id];if(p.photo)out.push(p);if(p.sp&&B[p.sp]&&!seen[p.sp]){seen[p.sp]=1;if(B[p.sp].photo)out.push(B[p.sp]);}(p.ch||[]).forEach(v);var s=p.sp&&B[p.sp];if(s&&!p.ch)(s.ch||[]).forEach(v);})(h);
  return out;}
 function items(b){var g=EXTRA.filter(function(e){return e.b===b}).map(function(e){return{src:GAL+e.f,t:e.t,s:e.s,w:1}});
