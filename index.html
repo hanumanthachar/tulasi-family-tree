@@ -240,7 +240,12 @@ var EXTRA=[
  {b:'t-vasudevachar',f:'g-old-couple.jpg',t:'Hubballi Parimala Bai and Hubballi Venkobachar',s:'Daughter of Vasudevachar and her husband'},
  {b:'t-vasudevachar',f:'g-couple-restored.jpg',t:'Karur Nagaraja Murthy and Karur Jayanti (Radhabai)',s:'Youngest daughter of Vasudevachar and her husband'},
  {b:'t-vasudevachar',f:'g-lady-portrait.jpg',t:'Tulasi Manjula Bai',s:'Wife of Tulasi Jaivittal'},
- {b:'t-vasudevachar',f:'g-lady-standing.jpg',t:'Tulasi Manjula Bai',s:'Shanthi Studio, Yemmiganur'}];
+ {b:'t-vasudevachar',f:'g-lady-standing.jpg',t:'Tulasi Manjula Bai',s:'Shanthi Studio, Yemmiganur'},
+ {b:'t-vasudevachar',f:'g-narayanachar-janakibai-wedding.jpg',t:'Tulasi Narayanachar and Tulasi Janaki Bai',s:'Wedding photograph'},
+ {b:'t-vasudevachar',f:'g-prahladachar-seetamma-padmavathi.jpg',t:'Tulasi Prahladachar, Seetamma and Padmavathi Bai',s:'Left to right: Prahladachar, his mother Seetamma, his wife Padmavathi Bai'},
+ {b:'t-vasudevachar',f:'g-raghavendrachar-sujatha.jpg',t:'Tulasi Raghavendrachar and Sujatha Bai',s:'Son of Vasudevachar and his wife'},
+ {b:'t-vasudevachar',f:'g-radhabai-manjulabai.jpg',t:'Radhabai and Manjula Bai',s:'Left to right: Radhabai, Manjula Bai'},
+ {b:'t-vasudevachar',f:'g-hanumanthachar-gopinath-ramachar.jpg',t:'Hanumanthachar, Gopinath and Ramachar',s:'Left to right: Hanumanthachar, Gopinath, Ramachar (as boys)'}];
 var FOLD=[['t-kamalamma0','1','Kamalamma (Narasamma) family','with Bengeri Subba Rao'],['t-krishttamma2','2','Krishnavenamma family','with Gururajachar'],['t-vasudevachar','3','Vasudevachar family','with Seetamma'],['t-narasimhachar2','4','Narasimhachar family','with Lakshmidevamma'],['unk','','Photos to be named','please tell us who is in them']];
 function people(h){var out=[],seen={};(function v(id){if(!id||seen[id]||!B[id])return;seen[id]=1;var p=B[id];if(p.photo)out.push(p);if(p.sp&&B[p.sp]&&!seen[p.sp]){seen[p.sp]=1;if(B[p.sp].photo)out.push(B[p.sp]);}(p.ch||[]).forEach(v);var s=p.sp&&B[p.sp];if(s&&!p.ch)(s.ch||[]).forEach(v);})(h);
  return out;}
