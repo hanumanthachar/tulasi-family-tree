@@ -236,11 +236,11 @@ var EXTRA=[
  {b:'t-vasudevachar',f:'g-vasudevachar-children.jpg',t:'Vasudevachar and Seetamma with all their children',s:'Each son and daughter with husband or wife, in order of birth'},
  {b:'t-vasudevachar',f:'g-narayanachar-lakshmidevamma.jpg',t:'Aralikatti Narayanachar and Lakshmidevamma',s:'Eldest daughter of Vasudevachar and her husband'},
  {b:'t-vasudevachar',f:'g-parimala-venkobachar.jpg',t:'Hubballi Parimala Bai and Hubballi Venkobachar',s:'Daughter of Vasudevachar and her husband'},
- {b:'unk',f:'g-group-six.jpg',t:'Family group photograph',s:'Six family members — names to be added'},
- {b:'unk',f:'g-old-couple.jpg',t:'Old couple photograph',s:'Names to be added'},
- {b:'unk',f:'g-couple-restored.jpg',t:'Couple photograph',s:'Names to be added'},
- {b:'unk',f:'g-lady-portrait.jpg',t:'Portrait of a lady',s:'Shanthi Studio, Yemmiganur — name to be added'},
- {b:'unk',f:'g-lady-standing.jpg',t:'Studio photograph of a lady',s:'Shanthi Studio, Yemmiganur — name to be added'}];
+ {b:'t-vasudevachar',f:'g-group-six.jpg',t:'Children and daughters-in-law of Vasudevachar with Seetamma',s:'Standing (left to right): Jaivittal, Karur Jayanti (Radhabai), Hubballi Parimala Bai · Sitting (left to right): Prahladachar, Seetamma, Padmavathi Bai'},
+ {b:'t-vasudevachar',f:'g-old-couple.jpg',t:'Hubballi Parimala Bai and Hubballi Venkobachar',s:'Daughter of Vasudevachar and her husband'},
+ {b:'t-vasudevachar',f:'g-couple-restored.jpg',t:'Karur Nagaraja Murthy and Karur Jayanti (Radhabai)',s:'Youngest daughter of Vasudevachar and her husband'},
+ {b:'t-vasudevachar',f:'g-lady-portrait.jpg',t:'Tulasi Manjula Bai',s:'Wife of Tulasi Jaivittal'},
+ {b:'t-vasudevachar',f:'g-lady-standing.jpg',t:'Tulasi Manjula Bai',s:'Shanthi Studio, Yemmiganur'}];
 var FOLD=[['t-kamalamma0','1','Kamalamma (Narasamma) family','with Bengeri Subba Rao'],['t-krishttamma2','2','Krishnavenamma family','with Gururajachar'],['t-vasudevachar','3','Vasudevachar family','with Seetamma'],['t-narasimhachar2','4','Narasimhachar family','with Lakshmidevamma'],['unk','','Photos to be named','please tell us who is in them']];
 function people(h){var out=[],seen={};(function v(id){if(!id||seen[id]||!B[id])return;seen[id]=1;var p=B[id];if(p.photo)out.push(p);if(p.sp&&B[p.sp]&&!seen[p.sp]){seen[p.sp]=1;if(B[p.sp].photo)out.push(B[p.sp]);}(p.ch||[]).forEach(v);var s=p.sp&&B[p.sp];if(s&&!p.ch)(s.ch||[]).forEach(v);})(h);
  return out;}
